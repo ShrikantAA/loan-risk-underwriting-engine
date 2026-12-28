@@ -1,0 +1,309 @@
+{
+  "generated_at_utc": "2026-12-28T14:36:13.282506+00:00",
+  "winning_model_name": "XGBoost",
+  "score_calibration_note": "XGBoost used scale_pos_weight; model outputs are default risk ranking scores rather than strictly calibrated probabilities.",
+  "cutoffs": {
+    "low_cutoff": 0.3,
+    "high_cutoff": 0.5,
+    "tiers": {
+      "auto_approve": "< 0.30",
+      "manual_review": "0.30 to < 0.50",
+      "auto_reject": ">= 0.50"
+    }
+  },
+  "explainer_method": "TreeExplainer",
+  "global_shap_sample_size": 1000,
+  "global_shap": [
+    {
+      "feature": "loan_grade",
+      "mean_abs_shap": 1.056151,
+      "share_of_total_pct": 19.4
+    },
+    {
+      "feature": "loan_to_income_ratio",
+      "mean_abs_shap": 0.953966,
+      "share_of_total_pct": 17.52
+    },
+    {
+      "feature": "person_income",
+      "mean_abs_shap": 0.888606,
+      "share_of_total_pct": 16.32
+    },
+    {
+      "feature": "person_home_ownership",
+      "mean_abs_shap": 0.821516,
+      "share_of_total_pct": 15.09
+    },
+    {
+      "feature": "loan_intent",
+      "mean_abs_shap": 0.586076,
+      "share_of_total_pct": 10.77
+    },
+    {
+      "feature": "loan_int_rate",
+      "mean_abs_shap": 0.27464,
+      "share_of_total_pct": 5.04
+    },
+    {
+      "feature": "annual_interest_burden",
+      "mean_abs_shap": 0.166968,
+      "share_of_total_pct": 3.07
+    },
+    {
+      "feature": "emp_to_age_ratio",
+      "mean_abs_shap": 0.158011,
+      "share_of_total_pct": 2.9
+    },
+    {
+      "feature": "person_emp_length",
+      "mean_abs_shap": 0.152992,
+      "share_of_total_pct": 2.81
+    },
+    {
+      "feature": "person_age",
+      "mean_abs_shap": 0.126371,
+      "share_of_total_pct": 2.32
+    },
+    {
+      "feature": "loan_amnt",
+      "mean_abs_shap": 0.121447,
+      "share_of_total_pct": 2.23
+    },
+    {
+      "feature": "cred_hist_to_age_ratio",
+      "mean_abs_shap": 0.092381,
+      "share_of_total_pct": 1.7
+    },
+    {
+      "feature": "cb_person_cred_hist_length",
+      "mean_abs_shap": 0.032477,
+      "share_of_total_pct": 0.6
+    },
+    {
+      "feature": "cb_person_default_on_file",
+      "mean_abs_shap": 0.012669,
+      "share_of_total_pct": 0.23
+    }
+  ],
+  "segment_audit": {
+    "min_reference_segment_size": 100,
+    "reference_segments": {
+      "age_group": "36-50",
+      "person_home_ownership": "OWN",
+      "loan_intent": "VENTURE"
+    },
+    "age_group": [
+      {
+        "segment": "18-25",
+        "count": 3025,
+        "small_sample_warning": false,
+        "actual_default_rate": 0.2271,
+        "auto_approve_rate": 0.715,
+        "manual_review_rate": 0.076,
+        "auto_reject_rate": 0.2089,
+        "default_recall_at_low_cutoff": 0.8646,
+        "disparate_impact_ratio": 0.9157
+      },
+      {
+        "segment": "26-35",
+        "count": 2726,
+        "small_sample_warning": false,
+        "actual_default_rate": 0.2179,
+        "auto_approve_rate": 0.7359,
+        "manual_review_rate": 0.0745,
+        "auto_reject_rate": 0.1897,
+        "default_recall_at_low_cutoff": 0.8401,
+        "disparate_impact_ratio": 0.9425
+      },
+      {
+        "segment": "36-50",
+        "count": 666,
+        "small_sample_warning": false,
+        "actual_default_rate": 0.1817,
+        "auto_approve_rate": 0.7808,
+        "manual_review_rate": 0.0556,
+        "auto_reject_rate": 0.1637,
+        "default_recall_at_low_cutoff": 0.9008,
+        "disparate_impact_ratio": 1.0
+      },
+      {
+        "segment": "51+",
+        "count": 65,
+        "small_sample_warning": true,
+        "actual_default_rate": 0.2462,
+        "auto_approve_rate": 0.7385,
+        "manual_review_rate": 0.0462,
+        "auto_reject_rate": 0.2154,
+        "default_recall_at_low_cutoff": 0.875,
+        "disparate_impact_ratio": 0.9458
+      }
+    ],
+    "person_home_ownership": [
+      {
+        "segment": "RENT",
+        "count": 3275,
+        "small_sample_warning": false,
+        "actual_default_rate": 0.3139,
+        "auto_approve_rate": 0.6266,
+        "manual_review_rate": 0.0803,
+        "auto_reject_rate": 0.2931,
+        "default_recall_at_low_cutoff": 0.9056,
+        "disparate_impact_ratio": 0.6802
+      },
+      {
+        "segment": "MORTGAGE",
+        "count": 2651,
+        "small_sample_warning": false,
+        "actual_default_rate": 0.1294,
+        "auto_approve_rate": 0.8208,
+        "manual_review_rate": 0.0781,
+        "auto_reject_rate": 0.1011,
+        "default_recall_at_low_cutoff": 0.7026,
+        "disparate_impact_ratio": 0.891
+      },
+      {
+        "segment": "OWN",
+        "count": 533,
+        "small_sample_warning": false,
+        "actual_default_rate": 0.0788,
+        "auto_approve_rate": 0.9212,
+        "manual_review_rate": 0.0038,
+        "auto_reject_rate": 0.075,
+        "default_recall_at_low_cutoff": 0.9524,
+        "disparate_impact_ratio": 1.0
+      },
+      {
+        "segment": "OTHER",
+        "count": 23,
+        "small_sample_warning": true,
+        "actual_default_rate": 0.2174,
+        "auto_approve_rate": 0.7826,
+        "manual_review_rate": 0.0435,
+        "auto_reject_rate": 0.1739,
+        "default_recall_at_low_cutoff": 0.8,
+        "disparate_impact_ratio": 0.8495
+      }
+    ],
+    "loan_intent": [
+      {
+        "segment": "DEBTCONSOLIDATION",
+        "count": 1010,
+        "small_sample_warning": false,
+        "actual_default_rate": 0.2931,
+        "auto_approve_rate": 0.6525,
+        "manual_review_rate": 0.0743,
+        "auto_reject_rate": 0.2733,
+        "default_recall_at_low_cutoff": 0.8818,
+        "disparate_impact_ratio": 0.78
+      },
+      {
+        "segment": "EDUCATION",
+        "count": 1239,
+        "small_sample_warning": false,
+        "actual_default_rate": 0.1743,
+        "auto_approve_rate": 0.7789,
+        "manual_review_rate": 0.0759,
+        "auto_reject_rate": 0.1453,
+        "default_recall_at_low_cutoff": 0.8102,
+        "disparate_impact_ratio": 0.9311
+      },
+      {
+        "segment": "HOMEIMPROVEMENT",
+        "count": 733,
+        "small_sample_warning": false,
+        "actual_default_rate": 0.2469,
+        "auto_approve_rate": 0.6821,
+        "manual_review_rate": 0.0914,
+        "auto_reject_rate": 0.2265,
+        "default_recall_at_low_cutoff": 0.8729,
+        "disparate_impact_ratio": 0.8154
+      },
+      {
+        "segment": "MEDICAL",
+        "count": 1241,
+        "small_sample_warning": false,
+        "actual_default_rate": 0.2788,
+        "auto_approve_rate": 0.6833,
+        "manual_review_rate": 0.0637,
+        "auto_reject_rate": 0.253,
+        "default_recall_at_low_cutoff": 0.8526,
+        "disparate_impact_ratio": 0.8169
+      },
+      {
+        "segment": "PERSONAL",
+        "count": 1085,
+        "small_sample_warning": false,
+        "actual_default_rate": 0.2074,
+        "auto_approve_rate": 0.7217,
+        "manual_review_rate": 0.0986,
+        "auto_reject_rate": 0.1797,
+        "default_recall_at_low_cutoff": 0.8267,
+        "disparate_impact_ratio": 0.8628
+      },
+      {
+        "segment": "VENTURE",
+        "count": 1174,
+        "small_sample_warning": false,
+        "actual_default_rate": 0.1312,
+        "auto_approve_rate": 0.8365,
+        "manual_review_rate": 0.0434,
+        "auto_reject_rate": 0.1201,
+        "default_recall_at_low_cutoff": 0.9156,
+        "disparate_impact_ratio": 1.0
+      }
+    ]
+  },
+  "demo_personas": {
+    "auto_approve": {
+      "label": "Auto-Approve",
+      "risk_score": 0.04974,
+      "decision_tier": "Auto-Approve",
+      "features": {
+        "person_age": 36,
+        "person_income": 45000,
+        "person_emp_length": 16.0,
+        "loan_amnt": 7000,
+        "loan_int_rate": 9.91,
+        "cb_person_cred_hist_length": 12,
+        "loan_grade": "B",
+        "person_home_ownership": "RENT",
+        "loan_intent": "MEDICAL",
+        "cb_person_default_on_file": "N"
+      }
+    },
+    "manual_review": {
+      "label": "Manual Review",
+      "risk_score": 0.377635,
+      "decision_tier": "Manual Review",
+      "features": {
+        "person_age": 24,
+        "person_income": 59000,
+        "person_emp_length": 3.0,
+        "loan_amnt": 6800,
+        "loan_int_rate": 12.53,
+        "cb_person_cred_hist_length": 4,
+        "loan_grade": "C",
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "DEBTCONSOLIDATION",
+        "cb_person_default_on_file": "Y"
+      }
+    },
+    "auto_reject": {
+      "label": "Auto-Reject",
+      "risk_score": 0.992773,
+      "decision_tier": "Auto-Reject",
+      "features": {
+        "person_age": 33,
+        "person_income": 40000,
+        "person_emp_length": 15.0,
+        "loan_amnt": 15000,
+        "loan_int_rate": 9.88,
+        "cb_person_cred_hist_length": 9,
+        "loan_grade": "B",
+        "person_home_ownership": "RENT",
+        "loan_intent": "EDUCATION",
+        "cb_person_default_on_file": "N"
+      }
+    }
+  }
+}
